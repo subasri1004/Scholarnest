@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scholarship Eligibility Check</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        .container {
+            width: 60%;
+            margin: 20px auto;
+            margin-top: 90px;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+            background-color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .form-content {
+            width: 50%;
+            text-align: left;
+        }
+        .form-container {
+            display: none;
+            width: 50%;
+        }
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            background-color: #007BFF;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        h3 {
+            color: #333;
+        }
+        input, select {
+            padding: 8px;
+            margin: 5px 0;
+            width: 100%;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        .back {
+            position: fixed;
+            top: 10px;
+            right: 20px;
+            color: white;
+            text-decoration: none;
+            font-size: 1em;
+            background: rgba(255, 69, 0, 0.8);
+            padding: 5px 15px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(255, 69, 0, 0.7);
+            z-index: 101;
+        }
+    </style>
+</head>
+<body>
+    <a href="centralsector.html" class="back">BACK</a>
+    <div class="container">
+        <div class="form-content">
+            <h3>Central Sector Scheme Scholarship</h3>
+            <button onclick="showForm('centralSectorForm')">Check Eligibility</button>
+        </div>
+        <div id="centralSectorForm" class="form-container">
+            <label>12th Marks: <input type="number" id="marks"></label><br>
+            <button onclick="checkCentralSectorEligibility()">Submit</button>
+            <p id="centralSectorResult"></p>
+            <p id="centralDocuments"></p>
+        </div>
+    </div>
+
+    <script>
+        function showForm(formId) {
+            let form = document.getElementById(formId);
+            form.style.display = (form.style.display === "none" || form.style.display === "") ? "block" : "none";
+        }
+
+        function checkCentralSectorEligibility() {
+    let marks = document.getElementById("marks").value;
+    let result = document.getElementById("centralSectorResult");
+    let documents = document.getElementById("centralDocuments");
+
+    if (!marks) {
+        alert("Please enter your marks");
+        return;
+    }
+
+    // Send data to PHP
+    let formData = new FormData();
+    formData.append("marks", marks);
+
+    fetch("submit_central_sector.php", {
+        method: "POST",
+        body: formData
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.status === "success") {
+            result.innerText = data.eligibility;
+            documents.innerText = "Documents Required: " + (data.documents ? data.documents : "None");
+        } else {
+            alert("Error: " + data.message);
+        }
+    })
+    .catch(error => console.error("Error:", error));
+}
+
+
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Text Size Control</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background-color: #002b40; /* dark background like in your screenshot */
+      color: #fff;
+      padding: 40px;
+    }
+
+    .text-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+      font-size: 16px;
+    }
+
+    .text-controls span {
+      margin-right: 10px;
+    }
+
+    .text-controls button {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+      padding: 5px 8px;
+      border-radius: 4px;
+    }
+
+    .text-controls button:hover {
+      background-color: rgba(255, 255, 255, 0.1);
+    }
+
+    #textContent {
+      background: #fff;
+      color: #000;
+      padding: 20px;
+      border-radius: 8px;
+      font-size: 18px;
+      max-width: 700px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="text-controls">
+    <span>Text Size</span>
+    <button onclick="changeSize('small')">A−</button>
+    <button onclick="changeSize('original')">A</button>
+    <button onclick="changeSize('large')">A+</button>
+  </div>
+
+  <div id="textContent">
+    This is some sample text. You can increase, decrease, or reset the font size using the buttons above.
+  </div>
+
+  <script>
+    const textContent = document.getElementById('textContent');
+
+    function changeSize(size) {
+      switch(size) {
+        case 'small':
+          textContent.style.fontSize = '14px';
+          break;
+        case 'original':
+          textContent.style.fontSize = '18px';
+          break;
+        case 'large':
+          textContent.style.fontSize = '24px';
+          break;
+      }
+    }
+  </script>
+
+</body>
+</html>

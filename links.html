@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Scholarship Portals</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background-color: #f0f4f8;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+    }
+
+    .container {
+      background-color: #ffffff;
+      padding: 30px 40px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      max-width: 600px;
+      width: 90%;
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 25px;
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    li {
+      margin: 12px 0;
+    }
+
+    a {
+      display: block;
+      padding: 14px;
+      background-color: #e0ecff;
+      color: #1a3e72;
+      text-decoration: none;
+      border-left: 5px solid #4a90e2;
+      border-radius: 8px;
+      font-weight: 500;
+      transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+    a:hover {
+      background-color: #d1e4ff;
+      transform: translateX(5px);
+    }
+
+    @media (max-width: 600px) {
+      .container {
+        padding: 20px;
+      }
+
+      a {
+        padding: 12px;
+        font-size: 15px;
+      }
+    }
+    .home {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  color: white;
+  text-decoration: none;
+  font-size: 1em;
+  background: #ff642e;
+  padding: 12px 30px;
+  border-radius: 8px; /* Slightly rounded corners for modern look */
+  box-shadow: 0 4px 12px rgba(255, 100, 46, 0.5);
+  font-weight: bold;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  border: none; /* No blue border */
+}
+
+.home:hover {
+  background-color: #e5531d;
+  transform: scale(1.03); /* Slight zoom on hover */
+}
+.text-size-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 10px;
+      background-color: #00264d;
+      padding: 5px 15px;
+      border-radius: 8px;
+      color: white;
+      gap: 10px;
+      font-size: 16px;
+    }
+
+    .text-size-controls button {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+      padding: 5px 8px;
+      border-radius: 4px;
+    }
+
+    .text-size-controls button:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .box {
+        width: 80%;
+      }
+
+      .nav {
+        flex-direction: column;
+      }
+    }
+
+  </style>
+</head>
+<body>
+    <a href="indexx.php" class="home">HOME</a>
+  <div class="container">
+    <div class="text-size-controls">
+      <span>Text Size</span>
+      <button onclick="changeTextSize('small')">A−</button>
+      <button onclick="changeTextSize('normal')">A</button>
+      <button onclick="changeTextSize('large')">A+</button>
+    </div>
+    <h2>Scholarship Portals</h2>
+    <ul>
+      <li><a href="https://scholarships.gov.in" target="_blank">National Scholarship Portal (NSP)</a></li>
+      <li><a href="https://www.aicte-india.org/schemes/students-development-schemes" target="_blank">AICTE Scholarship Schemes</a></li>
+      <li><a href="https://www.ugc.ac.in" target="_blank">UGC Scholarships</a></li>
+      <li><a href="https://www.tn.gov.in" target="_blank">Tamil Nadu Government Official Website</a></li>
+      <li><a href="https://www.tndce.tn.gov.in" target="_blank">Directorate of Collegiate Education - TN</a></li>
+      <li><a href="https://www.internationalstudent.com/scholarships/" target="_blank">International Student Scholarships</a></li>
+    </ul>
+  </div>
+  <script>
+    function changeTextSize(size) {
+      const root = document.body;
+      if (size === 'small') {
+        root.style.fontSize = '14px';
+      } else if (size === 'normal') {
+        root.style.fontSize = '16px';
+      } else if (size === 'large') {
+        root.style.fontSize = '20px';
+      }
+    }
+  </script>
+
+</body>
+</html>

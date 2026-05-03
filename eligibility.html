@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scholarship Eligibility Check</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            background-color: #f4f4f4;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+        }
+        .container {
+            width: 60%;
+            margin: 20px auto;
+            padding: 20px;
+            border: 1px solid #ccc;
+            border-radius: 10px;
+            box-shadow: 2px 2px 10px rgba(0, 0, 0, 0.1);
+            background-color: white;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .form-content {
+            width: 50%;
+            text-align: left;
+        }
+        .form-container {
+            display: none;
+            width: 50%;
+        }
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 5px;
+            background-color: #007BFF;
+            color: white;
+            cursor: pointer;
+        }
+        button:hover {
+            background-color: #0056b3;
+        }
+        h3 {
+            color: #333;
+        }
+        input, select {
+            padding: 8px;
+            margin: 5px 0;
+            width: 100%;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="form-content">
+            <h3>Community-Based Scholarships</h3>
+            <button onclick="showForm('communityForm')">Check Eligibility</button>
+        </div>
+        <div id="communityForm" class="form-container">
+            <label>Community: 
+                <select id="community">
+                    <option value="" selected>Select</option>
+                    <option value="SC">SC</option>
+                    <option value="BC">BC</option>
+                    <option value="MBC">MBC</option>
+                </select>
+            </label><br>
+            <label>Annual Income: <input type="number" id="annualIncome"></label><br>
+            <label>Family Government Job: 
+                <select id="govJob">
+                    <option value="" selected>Select</option>
+                    <option value="Yes">Yes</option>
+                    <option value="No">No</option>
+                </select>
+            </label><br>
+            <button onclick="checkCommunityEligibility()">Submit</button>
+            <p id="communityResult"></p>
+            <p id="communityDocuments"></p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="form-content">
+            <h3>Ex-Serviceman Scholarship</h3>
+            <button onclick="showForm('exServiceForm')">Check Eligibility</button>
+        </div>
+        <div id="exServiceForm" class="form-container">
+            <label>Force: 
+                <select id="force">
+                    <option value="" selected>Select</option>
+                    <option value="Army">Army</option>
+                    <option value="Navy">Navy</option>
+                    <option value="Air Force">Air Force</option>
+                </select>
+            </label><br>
+            <button onclick="checkExServiceEligibility()">Submit</button>
+            <p id="exServiceResult"></p>
+            <p id="exServiceDocuments"></p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="form-content">
+            <h3>Pudhumai Penn / Tamil pudhalvan Scholarship</h3>
+            <button onclick="showForm('pudhumaiForm')">Check Eligibility</button>
+        </div>
+        <div id="pudhumaiForm" class="form-container">
+            <label>Gender: 
+                <select id="gender">
+                    <option value="" selected>Select</option>
+                    <option value="Female">Female</option>
+                    <option value="Male">Male</option>
+                </select>
+            </label><br>
+            <label>School Type: 
+                <select id="schoolType">
+                    <option value="" selected>Select</option>
+                    <option value="Government">Government</option>
+                    <option value="Government Aided">Government Aided</option>
+                    <option value="Private">Private</option>
+                </select>
+            </label><br>
+            <button onclick="checkPudhumaiEligibility()">Submit</button>
+            <p id="pudhumaiResult"></p>
+            <p id="pudhumaiDocuments"></p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="form-content">
+            <h3>Central Sector Scheme Scholarship</h3>
+            <button onclick="showForm('centralSectorForm')">Check Eligibility</button>
+        </div>
+        <div id="centralSectorForm" class="form-container">
+            <label>12th Marks: <input type="number" id="marks"></label><br>
+            <button onclick="checkCentralSectorEligibility()">Submit</button>
+            <p id="centralSectorResult"></p>
+            <p id="centralDocuments"></p>
+        </div>
+    </div>
+
+    <script>
+        function showForm(formId) {
+            let form = document.getElementById(formId);
+            form.style.display = (form.style.display === "none" || form.style.display === "") ? "block" : "none";
+        }
+
+        function checkCommunityEligibility() {
+            let community = document.getElementById("community").value;
+            let income = document.getElementById("annualIncome").value;
+            let govJob = document.getElementById("govJob").value;
+            let result = document.getElementById("communityResult");
+            let documents = document.getElementById("communityDocuments");
+
+            if (!community || !income || !govJob) {
+                alert("Please fill all the fields");
+                return;
+            }
+
+            if (community === "SC" && income <= 200000 && govJob === "No") {
+                result.innerText = "Eligible for SC Scholarship";
+                documents.innerText = "Documents Required: Community Certificate, Income Certificate, Bank Passbook";
+            } else if (community === "BC" && income <= 350000) {
+                result.innerText = "Eligible for BC Scholarship";
+                documents.innerText = "Documents Required: Community Certificate, Income Certificate, Bank Passbook, Domicile Certificate";
+            } else if (community === "MBC" && income <= 300000) {
+                result.innerText = "Eligible for MBC Scholarship";
+                documents.innerText = "Documents Required: Community Certificate, Income Certificate, Bank Passbook, School ID";
+            } else {
+                result.innerText = "Not Eligible";
+                documents.innerText = "";
+            }
+        }
+
+        function checkExServiceEligibility() {
+            let force = document.getElementById("force").value;
+            let result = document.getElementById("exServiceResult");
+            let documents = document.getElementById("exServiceDocuments");
+
+            if (!force) {
+                alert("Please select a force");
+                return;
+            }
+
+            result.innerText = "Eligible for Ex-Serviceman Scholarship";
+            documents.innerText = "Documents Required: Service Certificate, Discharge Book, Bank Passbook";
+        }
+
+        function checkPudhumaiEligibility() {
+            let gender = document.getElementById("gender").value;
+            let schoolType = document.getElementById("schoolType").value;
+            let result = document.getElementById("pudhumaiResult");
+            let documents = document.getElementById("pudhumaiDocuments");
+
+            if (!gender || !schoolType) {
+                alert("Please fill all the fields");
+                return;
+            }
+
+            if (gender === "Female" && (schoolType === "Government" || schoolType === "Government Aided")) {
+                result.innerText = "Eligible for Pudhumai Penn Scholarship";
+                documents.innerText = "Documents Required: Community Certificate,Transfer Certificate,Bank Passbook";
+            } else if (gender === "Male" && (schoolType === "Government" || schoolType === "Government Aided")) {
+                result.innerText = "Eligible for Tamil pudhalvan Scholarship";
+                documents.innerText = "Documents Required: Community Certificate,Transfer Certificate,Bank Passbook";
+            } else {
+                result.innerText = "Not Eligible";
+                documents.innerText = "";
+            }
+        }
+
+        function checkCentralSectorEligibility() {
+            let marks = document.getElementById("marks").value;
+            let result = document.getElementById("centralSectorResult");
+            let documents = document.getElementById("centralDocuments");
+
+            if (!marks) {
+                alert("Please enter your marks");
+                return;
+            }
+
+            if(marks>=450){
+            result.innerText ="Eligible for Central Sector Scheme Scholarship"
+            documents.innerText = "Documents Required: Mark Sheet,Transfer Certificate,Bank Passbook,Income Certificate";
+            }else{
+            result.innerText ="Not Eligible";
+            documents.innerText = "";
+            }
+        }
+    </script>
+</body>
+</html>

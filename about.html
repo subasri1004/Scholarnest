@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wallpaper Carousel and About Us</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* Carousel styling */
+        .carousel {
+            width: 80%;
+            height: 50vh;
+            overflow: hidden;
+            position: relative;
+            margin: 20px 0;
+        }
+
+        .carousel-images {
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .carousel-images img {
+            min-width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .carousel-buttons {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            transform: translateY(-50%);
+        }
+
+        .carousel-buttons button {
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        /* About Us Section */
+        .about-us {
+            width: 80%;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .about-us h2 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .about-us p {
+            font-size: 1rem;
+            line-height: 1.5;
+            text-align: left;
+        }
+
+        /* High-Contrast Mode */
+        .high-contrast {
+            background-color: black;
+            color: yellow;
+        }
+
+        /* Screen Reader Skip Link */
+        .skip-link {
+            position: absolute;
+            left: -999px;
+            top: 10px;
+            background: yellow;
+            padding: 5px;
+            text-decoration: none;
+        }
+
+        .skip-link:focus {
+            left: 10px;
+        }
+        .home {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  color: white;
+  text-decoration: none;
+  font-size: 1em;
+  background: #ff642e;
+  padding: 12px 30px;
+  border-radius: 8px; /* Slightly rounded corners for modern look */
+  box-shadow: 0 4px 12px rgba(255, 100, 46, 0.5);
+  font-weight: bold;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  border: none; /* No blue border */
+}
+
+.home:hover {
+  background-color: #e5531d;
+  transform: scale(1.03); /* Slight zoom on hover */
+}
+
+    </style>
+</head>
+<body>
+
+    <!-- Skip Navigation Link for Screen Readers -->
+    <a href="indexx.php" class="home">HOME</a>
+
+    <!-- Carousel Section -->
+    <div class="carousel">
+        <div class="carousel-images">
+            <img src="images/adw.jpg" alt="Image 1">
+            <img src="images/ex4.jpg" alt="Image 2">
+            <img src="images/bc1.jpg" alt="Image 3">
+            <img src="images/awd2.jpg" alt="Image 4">
+        </div>
+        <div class="carousel-buttons">
+            <button id="prev" aria-label="Previous Image">&#10094;</button>
+            <button id="next" aria-label="Next Image">&#10095;</button>
+        </div>
+    </div>
+
+    <!-- About Us Section -->
+    <div class="about-us">
+        <div id="text">
+        <h2>About Us</h2>
+        <h1 style="color: goldenrod;">Welcome to Scholarnest</h1>
+        <p style="text-align:left;">Your one-stop destination for finding the scholarships that align with your dreams and ambitions. We understand the challenges college students face in accessing the right opportunities to fund their education. That’s why we created Scholarnest – to bridge the gap between students and scholarships.</p>
+        <p style="text-align:left;">At Scholarnest, we aim to simplify the scholarship search process by providing a user-friendly platform that connects students with the financial aid they need. Whether you’re looking for merit-based, need-based, or category-specific scholarships, we’ve got you covered.</p>
+        <p style="text-align:left;">Our website offers detailed information about each scholarship, including eligibility criteria, the documents required, application deadlines, and more. With a few simple clicks, you can explore scholarships tailored to your academic background, interests, and goals.</p>
+        <p style="text-align:left;">Transparency and accessibility are at the heart of what we do. We are committed to ensuring that every student, regardless of their background, has equal access to opportunities that support their educational journey. Scholarnest serves as a reliable guide, empowering students to focus on their aspirations without the stress of financial barriers.</p>
+        <p style="text-align:left;">Join thousands of other students who are taking the first step towards a brighter future. At Scholarnest, we believe that education is the key to unlocking potential, and we are here to support you every step of the way.</p>
+        <h2 style="color: goldenrod;">Find your scholarship. Fulfill your dreams.</h2>
+    </div>
+        <!-- Read Aloud Button for Screen Reader -->
+        <button id="readAloud">🔊 Read Aloud</button>
+
+
+        <!-- High Contrast Mode Button -->
+        <button onclick="toggleContrast()" aria-label="Toggle High Contrast">Toggle High Contrast</button>
+    </div>
+    <script>
+        const images = document.querySelector('.carousel-images');
+        const totalImages = document.querySelectorAll('.carousel-images img').length;
+        const prevButton = document.getElementById('prev');
+        const nextButton = document.getElementById('next');
+
+        let currentIndex = 0;
+
+        function showImage(index) {
+            images.style.transform = `translateX(-${index * 100}%)`;
+        }
+
+        prevButton.addEventListener('click', () => {
+            currentIndex = (currentIndex > 0) ? currentIndex - 1 : totalImages - 1;
+            showImage(currentIndex);
+        });
+
+        nextButton.addEventListener('click', () => {
+            currentIndex = (currentIndex < totalImages - 1) ? currentIndex + 1 : 0;
+            showImage(currentIndex);
+        });
+
+
+        const readBtn = document.getElementById('readAloud');
+  const textElement = document.getElementById('text');
+  let utterance;
+  let isSpeaking = false;
+  let isPaused = false;
+
+  readBtn.addEventListener('click', () => {
+    // If paused → resume
+    if (isPaused) {
+      window.speechSynthesis.resume();
+      isPaused = false;
+      readBtn.textContent = "🛑 Stop";
+    }
+    // If already speaking → pause
+    else if (isSpeaking) {
+      window.speechSynthesis.pause();
+      isPaused = true;
+      readBtn.textContent = "▶️ Resume";
+    }
+    // Not speaking at all → start fresh
+    else {
+      utterance = new SpeechSynthesisUtterance(textElement.innerText);
+      utterance.lang = "en-US";
+
+      utterance.onend = () => {
+        isSpeaking = false;
+        isPaused = false;
+        readBtn.textContent = "🔊 Read Aloud";
+      };
+
+      window.speechSynthesis.speak(utterance);
+      isSpeaking = true;
+      readBtn.textContent = "🛑 Stop";
+    }
+  });
+
+  // Stop and reset everything if the user leaves or refreshes the page
+  window.addEventListener('beforeunload', () => {
+    window.speechSynthesis.cancel();
+    isSpeaking = false;
+    isPaused = false;
+  });
+
+
+
+        // Function to Toggle High Contrast Mode
+        function toggleContrast() {
+            document.body.classList.toggle("high-contrast");
+        }
+    </script>
+
+</body>
+</html>

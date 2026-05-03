@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wallpaper Carousel and About Us</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .carousel {
+            width: 80%;
+            height: 50vh;
+            overflow: hidden;
+            position: relative;
+            margin: 20px 0;
+        }
+
+        .carousel-images {
+            display: flex;
+            transition: transform 0.3s ease-in-out;
+        }
+
+        .carousel-images img {
+            min-width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .carousel-buttons {
+            position: absolute;
+            top: 50%;
+            width: 100%;
+            display: flex;
+            justify-content: space-between;
+            transform: translateY(-50%);
+        }
+
+        .carousel-buttons button {
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+
+        .about-us {
+            width: 80%;
+            text-align: center;
+            margin: 20px 0;
+        }
+
+        .about-us h2 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .about-us p {
+            font-size: 1rem;
+            line-height: 1.5;
+            text-align: left;
+        }
+
+        .btn {
+            display: block;
+            width: 10%;
+            padding: 10px;
+            background: #007bff;
+            color: white;
+            text-align: center;
+            text-decoration: none;
+            font-size: 18px;
+            border-radius: 5px;
+            margin-top: 20px;
+        }
+        .btn:hover {
+            background: #0056b3;
+        }
+        .home {
+            position: fixed;
+            top: 10px;
+            right: 20px;
+            color: white;
+            text-decoration: none;
+            font-size: 1em;
+            background: rgba(255, 69, 0, 0.8);
+            padding: 5px 15px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(255, 69, 0, 0.7);
+            z-index: 101;
+        }
+        .text-size-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 10px;
+      background-color: #00264d;
+      padding: 5px 15px;
+      border-radius: 8px;
+      color: white;
+      gap: 10px;
+      font-size: 16px;
+    }
+
+    .text-size-controls button {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+      padding: 5px 8px;
+      border-radius: 4px;
+    }
+
+    .text-size-controls button:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .box {
+        width: 80%;
+      }
+
+      .nav {
+        flex-direction: column;
+      }
+    }
+    </style>
+</head>
+<body>
+    <a href="indexx.php" class="home">HOME</a>
+    <div class="carousel">
+        <div class="carousel-images">
+            <img src="images/awd2.jpg" alt="Image 4">
+            <img src="images/bc1.jpg" alt="Image 3">
+            <img src="images/mbc.png" alt="Image 4">
+        </div>
+        <div class="carousel-buttons">
+            <button id="prev" aria-label="Previous Image">&#10094;</button>
+            <button id="next" aria-label="Next Image">&#10095;</button>
+        </div>
+    </div>
+    <div class="text-size-controls">
+        <span>Text Size</span>
+        <button onclick="changeTextSize('small')">A−</button>
+        <button onclick="changeTextSize('normal')">A</button>
+        <button onclick="changeTextSize('large')">A+</button>
+      </div>
+    <div class="about-us">
+        <a href="communityeligibilities.html" class="btn">Check Eligibility</a>
+            <br>
+        <div class="scholarship">  
+            <h3>AWD Scholarship</h3>
+            <p><strong>ABOUT:</strong>The Adi Dravidar Scholarship, administered by the Tamil Nadu government's Department of Adi Dravidar and Tribal Welfare, aims to support the educational advancement of students from the Adi Dravidar (Scheduled Castes), Tribal (Scheduled Tribes), and Adi Dravidar Converted to Christianity communities. This scholarship provides financial assistance to eligible students, enabling them to pursue education from the primary level up to higher education without financial constraints.</p>
+        </div>    
+        <div class="scholarship">  
+            <h3>BC Scholarship</h3>
+            <p><strong>ABOUT:</strong>The Backward Classes (BC) Scholarship is designed to aid students from backward class communities in pursuing their education. This includes fee concessions, hostel grants, and other benefits to ensure equal access to education.</p>
+        </div>
+        <div class="scholarship">
+            <h3>MBC Scholarship</h3>
+            <p><strong>ABOUT:</strong>The Most Backward Classes (MBC) Scholarship provides financial support to students from MBC backgrounds. It covers tuition fees, maintenance allowances, and special grants for professional courses.</p>
+        </div>
+    </div>
+
+    <script>
+        const images = document.querySelector('.carousel-images');
+        const totalImages = document.querySelectorAll('.carousel-images img').length;
+        const prevButton = document.getElementById('prev');
+        const nextButton = document.getElementById('next');
+
+        let currentIndex = 0;
+        let autoSlideInterval;
+
+        function showImage(index) {
+            images.style.transform = `translateX(-${index * 100}%)`;
+        }
+
+        function nextImage() {
+            currentIndex = (currentIndex < totalImages - 1) ? currentIndex + 1 : 0;
+            showImage(currentIndex);
+        }
+
+        function prevImage() {
+            currentIndex = (currentIndex > 0) ? currentIndex - 1 : totalImages - 1;
+            showImage(currentIndex);
+        }
+
+        prevButton.addEventListener('click', () => {
+            prevImage();
+            resetAutoSlide();
+        });
+
+        nextButton.addEventListener('click', () => {
+            nextImage();
+            resetAutoSlide();
+        });
+
+        function startAutoSlide() {
+            autoSlideInterval = setInterval(nextImage, 2000);
+        }
+
+        function resetAutoSlide() {
+            clearInterval(autoSlideInterval);
+            startAutoSlide();
+        }
+
+        startAutoSlide();
+  
+  function changeTextSize(size) {
+          const root = document.body;
+          if (size === 'small') {
+            root.style.fontSize = '14px';
+          } else if (size === 'normal') {
+            root.style.fontSize = '16px';
+          } else if (size === 'large') {
+            root.style.fontSize = '20px';
+          }
+        }
+
+    </script>
+</body>
+</html>

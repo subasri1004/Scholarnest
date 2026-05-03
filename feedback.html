@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Feedback Form</title>
+    <style>
+        body { font-family: Arial, sans-serif; text-align: center; margin: 50px; }
+        form { display: inline-block; text-align: left; }
+        input, textarea { width: 100%; padding: 10px; margin: 5px 0; }
+        button { padding: 10px 20px; background: blue; color: white; border: none; cursor: pointer; }
+        .home {
+            position: fixed;
+            top: 10px;
+            right: 20px;
+            color: white;
+            text-decoration: none;
+            font-size: 1em;
+            background: rgba(255, 69, 0, 0.8);
+            padding: 5px 15px;
+            border-radius: 5px;
+            box-shadow: 0 0 10px rgba(255, 69, 0, 0.7);
+            z-index: 101;
+        }
+        .text-size-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 10px;
+      background-color: #00264d;
+      padding: 5px 15px;
+      border-radius: 8px;
+      color: white;
+      gap: 10px;
+      font-size: 16px;
+    }
+
+    .text-size-controls button {
+      background: none;
+      border: none;
+      color: white;
+      font-size: 18px;
+      cursor: pointer;
+      padding: 5px 8px;
+      border-radius: 4px;
+    }
+
+    .text-size-controls button:hover {
+      background-color: rgba(255, 255, 255, 0.2);
+    }
+
+    @media (max-width: 768px) {
+      .container {
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .box {
+        width: 80%;
+      }
+
+      .nav {
+        flex-direction: column;
+      }
+    }
+    </style>
+</head>
+<body>
+    <a href="indexx.php" class="home">HOME</a>
+    <div class="text-size-controls">
+        <span>Text Size</span>
+        <button onclick="changeTextSize('small')">A−</button>
+        <button onclick="changeTextSize('normal')">A</button>
+        <button onclick="changeTextSize('large')">A+</button>
+      </div>
+    <h2>Scholarship Feedback Form</h2>
+    
+    <form action="submit_feedback.php" method="POST">
+        <label for="name">Name:</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="email">Email:</label>
+        <input type="email" id="email" name="email" required>
+
+        <label for="message">Your Feedback:</label>
+        <textarea id="message" name="message" rows="4" required></textarea>
+
+        <button type="submit">Submit Feedback</button>
+    </form>
+    
+    
+      <!-- ✅ Text Size Control Script -->
+      <script>
+        function changeTextSize(size) {
+          const root = document.body;
+          if (size === 'small') {
+            root.style.fontSize = '14px';
+          } else if (size === 'normal') {
+            root.style.fontSize = '16px';
+          } else if (size === 'large') {
+            root.style.fontSize = '20px';
+          }
+        }
+      </script>
+</body>
+</html>
